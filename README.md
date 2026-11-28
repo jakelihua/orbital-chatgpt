@@ -32,4 +32,4 @@ Orbital 本地运行，工作室素材和设置保存在本机。应用不读取
 
 欢迎提交问题和 Pull Request。修改浮层或动效时，可以用工作室预览检查分镜，再用 ChatGPT 窗口预览检查淡出、点击穿透与切换应用。
 
-项目采用 [MIT 许可证](LICENSE)，随包分发的「星轨观测员」图片为本项目制作的示例素材。开场浮层的设计灵感来自 [AI Boot Animations](https://github.com/wynneceles/ai-boot-animations)。Orbital 是独立项目，与 OpenAI 无隶属关系。
+项目采用 [MIT 许可证](LICENSE)，随包分发的「星轨观测员」图片为本项目制作的示例素材。Orbital 是独立项目，与 OpenAI 无隶属关系。
