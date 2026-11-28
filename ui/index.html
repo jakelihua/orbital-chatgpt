@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbital · 启动动画</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="studio.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.8"/><ellipse cx="12" cy="12" rx="11" ry="3.6" transform="rotate(-40 12 12)"/><path d="M18 3v4m-2-2h4"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+  <symbol id="replay" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></symbol>
+  <symbol id="skip-icon" viewBox="0 0 24 24"><path d="m6 5 10 7-10 7Zm12 0v14"/></symbol>
+  <symbol id="film" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 5v14m8-14v14M4 10h4m-4 4h4m8-4h4m-4 4h4"/></symbol>
+  <symbol id="loop" viewBox="0 0 24 24"><path d="M4 11V8a3 3 0 0 1 3-3h12m-3-3 3 3-3 3m4 5v3a3 3 0 0 1-3 3H5m3-3-3 3 3 3"/></symbol>
+  <symbol id="sliders" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M5 15v5h14v-5"/></symbol>
+</svg>
+<header class="app-bar">
+  <div class="brand"><span class="brand-mark"><svg><use href="#orbit"/></svg></span>Orbital</div>
+  <div class="app-divider"></div>
+  <div class="workspace-name">启动动画工作室</div>
+  <div class="app-target"><span></span>ChatGPT 桌面端<span class="target-detail">· 本地预览</span></div>
+</header>
+<main class="workspace">
+  <div class="page-heading">
+    <div><h1>启动动画</h1><p>设计 ChatGPT 打开时的第一幕。</p></div>
+    <button class="button primary" id="preview"><svg><use href="#play"/></svg>播放预览</button>
+  </div>
+  <div class="workspace-grid">
+    <section class="preview-section" aria-labelledby="preview-heading">
+      <div class="preview-head">
+        <h2 id="preview-heading">舞台预览</h2>
+        <div class="segmented" aria-label="预览场景">
+          <button class="selected" data-mode="intro" aria-pressed="true">开场</button>
+          <button data-mode="loop" aria-pressed="false">循环背景</button>
+        </div>
+      </div>
+      <div id="stage" class="stage" data-mode="intro">
+        <div id="sample" class="sample" aria-hidden="true">
+          <div class="sample-mark"><svg><use href="#orbit"/></svg></div>
+          <strong>准备好开始了吗？</strong>
+          <div class="sample-input"><span>输入你的想法</span><b>↑</b></div>
+        </div>
+        <div id="art" class="art">
+          <div class="linework"></div>
+          <div class="artwork"></div>
+          <svg class="celestial" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g class="trace-guides">
+              <path pathLength="1" d="M92 286C178 130 429 90 680 154S951 340 796 412 395 462 209 377"/>
+              <path pathLength="1" d="M113 245C245 307 499 313 725 249S910 124 885 109"/>
+              <path pathLength="1" d="M232 66v20m-10-10h20M159 370v14m-7-7h14M859 147v17m-9-9h18"/>
+            </g>
+            <g class="ring-bloom">
+              <ellipse cx="922" cy="315" rx="60" ry="19" transform="rotate(-22 922 315)"/>
+              <ellipse cx="922" cy="315" rx="49" ry="17" transform="rotate(25 922 315)"/>
+              <circle cx="922" cy="315" r="70" class="ring-orbit"/>
+              <path d="M922 267v-17m-8 9h16M966 330v9m-4-4h8M883 297v12m-6-6h12"/>
+            </g>
+            <g class="star-drift">
+              <path d="M174 163v11m-5-5h10M301 279v8m-4-4h8M395 103v13m-6-6h12M858 219v9m-4-4h8"/>
+              <circle cx="117" cy="223" r="1.5"/><circle cx="279" cy="128" r="2"/>
+              <circle cx="352" cy="205" r="1.5"/><circle cx="811" cy="174" r="2"/>
+            </g>
+          </svg>
+          <div class="loop-bleed"></div>
+          <video id="video" playsinline muted hidden></video>
+        </div>
+        <div class="stage-grid"></div>
+        <div class="stage-caption"><span id="phase-name" class="phase-name">线稿描绘</span><strong id="scene-title">星轨观测员</strong></div>
+        <button id="skip" class="skip button" aria-label="跳过开场" hidden>跳过<svg><use href="#skip-icon"/></svg></button>
+      </div>
+      <div class="transport">
+        <button id="toggle-play" class="icon-button" aria-label="播放" title="播放 / 暂停"><svg><use href="#play"/></svg></button>
+        <button id="restart" class="icon-button subtle" aria-label="回到开头" title="回到开头"><svg><use href="#replay"/></svg></button>
+        <span id="current-time" class="time">00:00</span>
+        <input type="range" id="seek" min="0" max="9" step="0.01" value="0" aria-label="预览进度">
+        <span id="total-time" class="time muted">00:09</span>
+      </div>
+      <section class="storyboard" id="storyboard" aria-labelledby="storyboard-title">
+        <h3 id="storyboard-title">开场分镜</h3>
+        <div class="shot-list">
+          <button class="shot" data-beat="trace" aria-pressed="true"><span class="shot-image shot-trace"></span><span class="shot-label"><strong>线稿描绘</strong><span>00:01</span></span></button>
+          <button class="shot" data-beat="color" aria-pressed="false"><span class="shot-image shot-color"></span><span class="shot-label"><strong>星光上色</strong><span>00:03</span></span></button>
+          <button class="shot" data-beat="rings" aria-pressed="false"><span class="shot-image shot-rings"></span><span class="shot-label"><strong>星环点亮</strong><span>00:06</span></span></button>
+          <button class="shot" data-beat="loop" aria-pressed="false"><span class="shot-image shot-loop"></span><span class="shot-label"><strong>循环背景</strong><span>循环</span></span></button>
+        </div>
+      </section>
+      <div class="asset-row">
+        <div class="asset-info"><div class="asset-thumb"></div><div><strong id="asset-name">星轨观测员</strong><small id="asset-type">默认画面 · 开场</small></div></div>
+        <input id="file" type="file" accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/quicktime,video/webm" hidden>
+        <div class="asset-actions"><button id="restore" class="button secondary" hidden>恢复默认</button><button id="import" class="button secondary"><svg><use href="#upload"/></svg>替换画面</button></div>
+      </div>
+      <p id="asset-status" class="feedback" role="status" hidden></p>
+    </section>
+    <aside class="inspector" aria-label="播放设置">
+      <div class="inspector-heading"><svg><use href="#sliders"/></svg><h2>播放设置</h2></div>
+      <section class="control-group" aria-labelledby="intro-heading">
+        <div class="group-heading"><span class="control-icon"><svg><use href="#film"/></svg></span><div><h3 id="intro-heading">开场动画</h3><p>预览第一幕和淡出转场</p></div><label class="switch" aria-label="开场动画"><input id="intro-enabled" type="checkbox" checked><span></span></label></div>
+        <label class="field" for="fade"><span>淡出时长</span><output id="fade-value" for="fade">1.2 秒</output></label>
+        <input type="range" id="fade" min="0.3" max="2.5" step="0.1" value="1.2" aria-label="淡出时长">
+        <div class="scale"><span>0.3 秒</span><span>2.5 秒</span></div>
+      </section>
+      <section class="control-group" aria-labelledby="loop-heading">
+        <div class="group-heading"><span class="control-icon"><svg><use href="#loop"/></svg></span><div><h3 id="loop-heading">循环背景</h3><p>开场后保留淡淡的动态画面</p></div><label class="switch" aria-label="循环背景"><input id="loop-enabled" type="checkbox" checked><span></span></label></div>
+        <label class="field" for="opacity"><span>背景不透明度</span><output id="opacity-value" for="opacity">25%</output></label>
+        <input type="range" id="opacity" min="0" max="80" value="25" aria-label="背景不透明度">
+        <div class="scale"><span>0%</span><span>80%</span></div>
+      </section>
+      <section class="control-group desktop-controls" id="desktop-controls" aria-labelledby="desktop-heading" hidden>
+        <div class="group-heading"><span class="control-icon"><svg><use href="#orbit"/></svg></span><div><h3 id="desktop-heading">ChatGPT 桌面端</h3><p>新启动时自动播放</p></div><label class="switch" aria-label="ChatGPT 启动时自动播放"><input id="auto-start" type="checkbox"><span></span></label></div>
+        <button id="desktop-start" class="button secondary"><svg><use href="#play"/></svg>在 ChatGPT 中预览内置主题</button>
+        <p id="desktop-status" role="status"></p>
+      </section>
+      <div class="inspector-footer"><button id="save" class="button secondary save"><svg><use href="#check"/></svg>保存设置</button><p id="save-status" role="status">设置保存在这台 Mac</p></div>
+    </aside>
+  </div>
+</main>
+</body>
+</html>
